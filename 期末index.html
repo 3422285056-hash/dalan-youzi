@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大岚“柚”你 · 一颗柚子的出山路</title>
+<style>
+  :root{
+    --peel:#C6D94E;
+    --peel-deep:#93A62A;
+    --flesh:#F28C86;
+    --ink:#2A3520;
+    --ink-light:#6E7A5E;
+    --cream:#FBFAF2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit}
+
+  .view{display:none}
+  .view.active{display:block;animation:fade .42s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ============ 顶部导航 ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;height:70px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 40px;
+    background:rgba(253,252,246,.62);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  }
+  .logo{display:flex;align-items:center;gap:9px;font-size:18.5px;letter-spacing:1px;font-weight:600;cursor:pointer}
+  .nav-mid{display:flex;gap:36px;font-size:14.5px;color:#4A5540}
+  .nav-mid a{position:relative;transition:color .2s;cursor:pointer}
+  .nav-mid a:hover{color:var(--peel-deep)}
+  .nav-mid a::after{
+    content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;
+    background:var(--peel);border-radius:2px;transition:width .26s;
+  }
+  .nav-mid a:hover::after{width:100%}
+  .nav-right{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    padding:11px 22px;border-radius:999px;
+    background:#28331D;color:#FBFAF2;font-size:14px;transition:.25s;
+  }
+  .nav-right:hover{background:#3A4A2A;transform:translateY(-1px)}
+
+  /* ============ 封面 ============ */
+  .cover{
+    position:relative;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:110px 24px 70px;overflow:hidden;
+  }
+  .cover-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:
+      url("bg.jpg"),
+      url("https://aka.doubaocdn.com/s/fgP6dG9hye");
+    background-repeat:no-repeat,no-repeat;
+    background-position:center center,center center;
+    background-size:cover,cover;
+  }
+  .cover-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 44% 40% at 50% 50%, rgba(253,252,246,.96) 0%, rgba(253,252,246,.86) 45%, rgba(253,252,246,0) 78%);
+  }
+  .cover-inner{position:relative;z-index:2;max-width:860px}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 20px;border-radius:999px;
+    background:rgba(255,255,255,.76);
+    border:1px solid rgba(159,179,47,.28);
+    font-size:13px;color:#5A6A3E;letter-spacing:.5px;
+    margin-bottom:32px;
+    box-shadow:0 4px 14px rgba(46,58,34,.05);
+  }
+  .badge i{font-style:normal;color:var(--peel-deep);font-size:11px}
+
+  .cover h1{
+    font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+    font-size:clamp(40px,6.6vw,72px);
+    font-weight:500;line-height:1.26;letter-spacing:3px;
+    color:#1E2915;margin-bottom:26px;
+  }
+  .cover h1 span{display:block}
+
+  .cover .desc{
+    font-size:16px;line-height:2;color:#5C6A4E;
+    max-width:540px;margin:0 auto 40px;letter-spacing:.5px;
+  }
+
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+    padding:16px 40px;border-radius:999px;
+    background:var(--peel-deep);color:#fff;
+    font-size:16px;letter-spacing:1.5px;
+    box-shadow:0 12px 30px rgba(147,166,42,.34);
+    transition:.28s;
+  }
+  .cta:hover{background:#7F9122;transform:translateY(-2px);box-shadow:0 16px 36px rgba(147,166,42,.42)}
+  .cta i{font-style:normal;transition:transform .24s}
+  .cta:hover i{transform:translateX(4px)}
+
+  .scroll-tip{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    font-size:11.5px;color:#7E8C6E;letter-spacing:3px;z-index:2;cursor:pointer;
+  }
+  .scroll-tip b{display:block;text-align:center;margin-top:6px;font-weight:400;animation:float 2.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  /* ============ 四板块 ============ */
+  .banner{
+    position:relative;
+    min-height:300px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    padding:110px 24px 40px;
+    overflow:hidden;
+  }
+  .banner-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:url("bg.jpg"), url("https://aka.doubaocdn.com/s/fgP6dG9hye");
+    background-repeat:no-repeat,no-repeat;
+    background-position:center top,center top;
+    background-size:cover,cover;
+  }
+  .banner-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 52% 62% at 50% 52%, rgba(253,252,246,.94) 0%, rgba(253,252,246,.78) 50%, rgba(253,252,246,.25) 82%),
+      linear-gradient(180deg, rgba(251,250,242,.5) 0%, rgba(251,250,242,0) 30%, rgba(251,250,242,.92) 88%, var(--cream) 100%);
+  }
+  .banner-inner{position:relative;z-index:2}
+  .banner .en{font-size:11.5px;letter-spacing:4px;color:var(--peel-deep);font-weight:700;margin-bottom:14px}
+  .banner h2{
+    font-family:"Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+    font-size:clamp(25px,3.4vw,36px);font-weight:500;letter-spacing:2px;margin-bottom:14px;
+    color:#1F2A16;
+  }
+  .banner p{font-size:14px;color:#5C6A4E;letter-spacing:.5px}
+
+  .sec-wrap{max-width:1080px;margin:0 auto;padding:8px 24px 90px}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{
+    position:relative;overflow:hidden;cursor:pointer;
+    background:linear-gradient(180deg,#FFFEF8 0%,#FDFBF0 100%);
+    border-radius:18px;padding:26px 22px 22px;
+    border:1px solid #E6DCB8;
+    box-shadow:0 4px 18px rgba(150,130,70,.07);
+    transition:transform .32s ease,box-shadow .32s ease,border-color .3s;
+  }
+  .card::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,#D9C77A,var(--flesh),#D9C77A);
+    transform:scaleX(0);transform-origin:left;transition:transform .36s;
+  }
+  .card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 18px 38px rgba(150,130,70,.18);
+    border-color:#D9C77A;
+  }
+  .card:hover::after{transform:scaleX(1)}
+  .card .num{font-size:11px;font-weight:700;letter-spacing:2.5px;color:#B79A3A;display:block;margin-bottom:14px}
+  .card .ico{
+    width:46px;height:46px;border-radius:50%;
+    background:#FBF6DC;
+    border:1px solid #EADFB4;
+    display:flex;align-items:center;justify-content:center;margin-bottom:15px;transition:background .3s;
+  }
+  .card:hover .ico{background:#F6EFC8}
+  .card h3{
+    font-family:"Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+    font-size:17px;font-weight:600;letter-spacing:1px;margin-bottom:8px;
+  }
+  .card p{font-size:12.5px;color:var(--ink-light);line-height:1.75;min-height:62px}
+  .card .go{margin-top:14px;font-size:12.5px;font-weight:600;color:#A98F32;display:flex;align-items:center;gap:6px}
+  .card .go i{font-style:normal;transition:transform .26s}
+  .card:hover .go i{transform:translateX(4px)}
+
+  .foot{text-align:center;padding:10px 24px 40px;font-size:12.5px;color:#A8B195;letter-spacing:1px}
+
+  /* ============ 详情 ============ */
+  .detail-wrap{max-width:1040px;margin:0 auto;padding:112px 24px 80px;min-height:100vh}
+  .back{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    font-size:13.5px;color:var(--ink-light);
+    padding:9px 20px;border-radius:999px;
+    border:1px solid rgba(159,179,47,.3);background:#fff;
+    transition:.25s;margin-bottom:26px;
+  }
+  .back:hover{color:var(--peel-deep);border-color:var(--peel);background:#FBFCF2}
+
+  .panel{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#FFFEF8,#FDFBF0);
+    border-radius:22px;padding:44px 44px 48px;
+    border:1px solid #E6DCB8;
+    box-shadow:0 8px 28px rgba(150,130,70,.1);
+  }
+  .panel::before{
+    content:"";position:absolute;top:0;left:0;width:100%;height:4px;
+    background:linear-gradient(90deg,#D9C77A,var(--flesh),#D9C77A);
+  }
+  .kicker{font-size:11.5px;font-weight:700;letter-spacing:3px;color:#B79A3A;margin-bottom:10px}
+  .panel h2{
+    font-family:"Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+    font-size:26px;font-weight:500;letter-spacing:1.5px;margin-bottom:10px;
+  }
+  .panel .sub{font-size:13.5px;color:var(--ink-light);margin-bottom:26px}
+  .panel .line{height:1px;background:rgba(217,199,122,.45);margin-bottom:30px}
+
+  .entry{
+    text-align:center;padding:46px 26px 42px;
+    background:linear-gradient(180deg,#FCFDF4,#F7F9E8);
+    border:1px solid rgba(217,199,122,.5);border-radius:18px;
+  }
+  .entry h3{font-size:18px;letter-spacing:1px;margin-bottom:10px}
+  .entry p{font-size:13.5px;color:var(--ink-light);line-height:1.9;max-width:400px;margin:0 auto 24px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 30px;border-radius:999px;border:none;
+    background:var(--peel-deep);color:#fff;font-size:14px;font-weight:600;
+    transition:.25s;cursor:pointer;
+  }
+  .btn:hover{background:#7F9122;transform:translateY(-2px)}
+  .note{margin-top:14px;font-size:12px;color:#A8B195}
+
+  .video-frame{
+    max-width:560px;margin:0 auto;border-radius:16px;overflow:hidden;
+    background:#1A1F14;box-shadow:0 14px 34px rgba(46,58,34,.18);
+  }
+  video{width:100%;display:block}
+
+  .poster-box{text-align:center}
+  .poster-box img{max-width:500px;width:100%;border-radius:14px;box-shadow:0 12px 32px rgba(46,58,34,.16)}
+
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .nav-mid{display:none}
+  }
+  @media (max-width:640px){
+    .nav{padding:0 18px;height:62px}
+    .nav-right{padding:9px 16px;font-size:13px}
+    .logo{font-size:15.5px}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .card p{min-height:auto}
+    .cover{padding:96px 20px 56px}
+    .cover h1{letter-spacing:2px}
+    .banner{min-height:250px;padding:96px 18px 34px}
+    .sec-wrap{padding:6px 18px 60px}
+    .panel{padding:30px 22px 34px}
+    .detail-wrap{padding:88px 16px 60px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo" data-view="cover">
+    <svg width="24" height="24" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" fill="#C6D94E"/>
+      <circle cx="50" cy="50" r="34" fill="#FBFAF2"/>
+      <circle cx="50" cy="50" r="27" fill="#F28C86" opacity=".85"/>
+    </svg>
+    大岚“柚”你
+  </div>
+  <div class="nav-mid">
+    <a data-view="sections">成果板块</a>
+    <a data-view="v1">新闻文稿</a>
+    <a data-view="v2">纪实短片</a>
+    <a data-view="v3">创意广告</a>
+    <a data-view="v4">视觉海报</a>
+  </div>
+  <a class="nav-right" data-view="sections">查看成果 →</a>
+</nav>
+
+<div class="view active" id="cover">
+  <section class="cover">
+    <div class="cover-bg"></div>
+    <div class="cover-inner">
+      <div class="badge"><i>◆</i> 合川区渭沱镇大岚村 · 乡村振兴助农传播实践</div>
+      <h1>
+        <span>一颗柚子的出山路</span>
+        <span>从枝头，到眼前。</span>
+      </h1>
+      <p class="desc">
+        走进合川大岚村，用文字、影像与设计，记录冬日枝头的柚香，
+        让一颗乡土鲜果，被更多人看见。
+      </p>
+      <div class="cta" data-view="sections">进入成果展示 <i>→</i></div>
+    </div>
+    <div class="scroll-tip" data-view="sections">
+      SCROLL
+      <b>↓</b>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="sections">
+  <div class="banner">
+    <div class="banner-bg"></div>
+    <div class="banner-inner">
+      <div class="en">PROJECT OUTPUT</div>
+      <h2>四个板块，一条完整的传播链</h2>
+      <p>点击卡片进入对应成果</p>
+    </div>
+  </div>
+
+  <div class="sec-wrap">
+    <div class="grid">
+      <div class="card" data-view="v1">
+        <span class="num">01</span>
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A98F32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>
+            <path d="M14 4v6h6"/><path d="M8 13h8M8 17h5"/>
+          </svg>
+        </div>
+        <h3>新闻专题文稿</h3>
+        <p>走进果园与柚农身边，记录一颗乡土柚子的来路与去处。</p>
+        <div class="go">进入 <i>→</i></div>
+      </div>
+
+      <div class="card" data-view="v2">
+        <span class="num">02</span>
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A98F32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 11l6-3.5v9L16 13z"/>
+          </svg>
+        </div>
+        <h3>融媒纪实短片</h3>
+        <p>从开花结果到枝头成熟，果园现场与农户劳作的完整切片。</p>
+        <div class="go">进入 <i>→</i></div>
+      </div>
+
+      <div class="card" data-view="v3">
+        <span class="num">03</span>
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A98F32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#A98F32" stroke="none"/>
+          </svg>
+        </div>
+        <h3>创意广告短片</h3>
+        <p>抖音短剧式创意表达，把一颗柚子拍出记忆点与新意。</p>
+        <div class="go">进入 <i>→</i></div>
+      </div>
+
+      <div class="card" data-view="v4">
+        <span class="num">04</span>
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A98F32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="8.5" cy="9.5" r="1.6"/>
+            <path d="M21 16l-5-5-9 9"/>
+          </svg>
+        </div>
+        <h3>品牌视觉海报</h3>
+        <p>主视觉统一呈现，形成可复用的乡村品牌识别符号。</p>
+        <div class="go">进入 <i>→</i></div>
+      </div>
+    </div>
+
+    <div class="foot">合川大岚村柚子项目成果展示</div>
+  </div>
+</div>
+
+<div class="view" id="v1">
+  <div class="detail-wrap">
+    <a class="back" data-view="sections">← 返回板块</a>
+    <div class="panel">
+      <div class="kicker">01 / STORY</div>
+      <h2>新闻专题文稿</h2>
+      <p class="sub">合川大岚村冬日柚香 · 一口爆汁，实惠价尝乡土蜜柚</p>
+      <div class="line"></div>
+
+      <div class="entry">
+        <svg width="52" height="52" viewBox="0 0 100 100" fill="none" style="margin-bottom:18px">
+          <circle cx="50" cy="50" r="46" fill="#EDF2C8"/>
+          <circle cx="50" cy="50" r="32" fill="#F28C86" opacity=".85"/>
+          <g stroke="#EDF2C8" stroke-width="2.6" stroke-linecap="round">
+            <line x1="50" y1="50" x2="50" y2="20"/>
+            <line x1="50" y1="50" x2="75" y2="35"/>
+            <line x1="50" y1="50" x2="75" y2="65"/>
+            <line x1="50" y1="50" x2="50" y2="80"/>
+            <line x1="50" y1="50" x2="25" y2="65"/>
+            <line x1="50" y1="50" x2="25" y2="35"/>
+          </g>
+          <circle cx="50" cy="50" r="6" fill="#EDF2C8"/>
+        </svg>
+        <h3>大岚村柚子 · 新闻专题</h3>
+        <p>完整图文专题由秀米制作，涵盖柚子品种与种植特点、果园实拍、价格与采摘方式等板块。</p>
+        <a class="btn" href="https://v.xiumius.cn/board/v6/1mHG4J/p1F7m" target="_blank" rel="noopener">阅读完整专题 →</a>
+        <div class="note">专题将在新标签页中打开</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v2">
+  <div class="detail-wrap">
+    <a class="back" data-view="sections">← 返回板块</a>
+    <div class="panel">
+      <div class="kicker">02 / VIDEO</div>
+      <h2>融媒纪实短片</h2>
+      <p class="sub">果园远景 · 生长的过程 · 采摘与分享</p>
+      <div class="line"></div>
+      <div class="video-frame">
+        <video controls preload="metadata">
+          <source src="doc-video.mp4" type="video/mp4">
+          你的浏览器不支持视频播放，请换用 Chrome 或 Edge 打开。
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v3">
+  <div class="detail-wrap">
+    <a class="back" data-view="sections">← 返回板块</a>
+    <div class="panel">
+      <div class="kicker">03 / ADVERTISING</div>
+      <h2>创意广告短片</h2>
+      <p class="sub">抖音短剧式创意 · 全片只围绕一颗柚子</p>
+      <div class="line"></div>
+      <div class="video-frame">
+        <video controls preload="metadata">
+          <source src="ad-video.mp4" type="video/mp4">
+          你的浏览器不支持视频播放，请换用 Chrome 或 Edge 打开。
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v4">
+  <div class="detail-wrap">
+    <a class="back" data-view="sections">← 返回板块</a>
+    <div class="panel">
+      <div class="kicker">04 / POSTER</div>
+      <h2>品牌视觉海报</h2>
+      <p class="sub">主视觉呈现 · 大岚“柚”你</p>
+      <div class="line"></div>
+      <div class="poster-box">
+        <img src="poster-1.jpg" alt="品牌主视觉海报">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var views = document.querySelectorAll('.view');
+
+  function show(id){
+    views.forEach(function(v){ v.classList.remove('active'); });
+    var t = document.getElementById(id) || document.getElementById('cover');
+    t.classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  document.querySelectorAll('[data-view]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      show(this.dataset.view);
+      history.replaceState(null,'','#'+this.dataset.view);
+    });
+  });
+
+  window.addEventListener('load', function(){
+    var h = location.hash.replace('#','');
+    if(h && document.getElementById(h)) show(h);
+  });
+</script>
+
+</body>
+</html>
